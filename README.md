@@ -313,7 +313,7 @@ uv run pytest -q
 
 测试分为注册表/探测逻辑与厂商工具链的**参数构造**两类，都不导入 torch/tensorflow
 或任何 NPU SDK，因此在 CI 上不需要装重后端。**当前 53 个用例全部通过**
-（`53 passed`，实测于本仓库当前版本 v1.0.20261123）。
+（`53 passed`，实测于本仓库当前版本 v1.0.20261224）。
 
 - `detect_format` 冲突构造：魔数（GGUF `GGUF`、TFLite `TFL3`）、zip 内容结构
   （TorchScript `code/*.py`、PyTorch `data.pkl`、Keras `metadata.json`+`config.json`）、

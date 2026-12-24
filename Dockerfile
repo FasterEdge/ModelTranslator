@@ -27,18 +27,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # ===== 先复制依赖清单（利用缓存层）=====
-COPY pyproject.toml README.md ./
+COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 
 # ===== 按需安装转换后端 + 项目自身 =====
 # 把 UV_EXTRAS（空格分隔）转成 uv sync 的多个 --extra 参数
 RUN set -eux; \
     if [ -z "$UV_EXTRAS" ]; then \
-        uv sync --no-dev; \
+        uv sync --locked --no-dev; \
     else \
         EXTRAS_ARGS=""; \
         for e in $UV_EXTRAS; do EXTRAS_ARGS="$EXTRAS_ARGS --extra $e"; done; \
-        uv sync $EXTRAS_ARGS --no-dev; \
+        uv sync --locked $EXTRAS_ARGS --no-dev; \
     fi
 
 # ===== 工作目录（挂载模型输入输出）=====

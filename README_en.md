@@ -320,7 +320,7 @@ uv run pytest -q
 
 Tests cover registry/detection logic plus vendor toolchain **argument construction**.
 None of them import torch/tensorflow or any NPU SDK, so CI needs no heavy backend.
-**All 53 tests currently pass** (`53 passed`, measured on v1.0.20261123):
+**All 53 tests currently pass** (`53 passed`, measured on v1.0.20261224):
 
 - `detect_format` adversarial fixtures: magic bytes (GGUF `GGUF`, TFLite `TFL3`), zip
   layout (TorchScript `code/*.py`, PyTorch `data.pkl`, Keras `metadata.json`+`config.json`),

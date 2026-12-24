@@ -71,9 +71,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
-          name: 'ModelTranslator v${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}'
+          name: 'ModelTranslator ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}'
           body: |
-            ## ModelTranslator v${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+            ## ModelTranslator ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
 
             ### 源码包
             - `model-translator-src.tar.gz`：uv 环境源码包，解压后执行 `uv sync` 即可使用 `model-translator` CLI。
